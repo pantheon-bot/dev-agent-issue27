@@ -130,5 +130,9 @@ func main() {
 	}
 
 	out, _ := json.MarshalIndent(report, "", "  ")
-	fmt.Fprintln(os.Stderr, string(out))
+	outWriter := os.Stdout
+	if streamEnabled {
+		outWriter = os.Stderr
+	}
+	fmt.Fprintln(outWriter, string(out))
 }
